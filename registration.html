@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Registration Form</title>
+<style>
+
+body {
+  background-color:rgb(222, 194, 160);
+    font-family: 'Courier New', Courier, monospace;
+    position: relative;
+  font-weight: 500;
+  margin: 0;
+    padding: 0;
+}
+
+.box {
+  padding: 5px;
+   background: linear-gradient(to bottom right, #f6d365 0% , #fda085 100%);
+  border-radius: 20px;
+  box-shadow: inset;
+  width: 550px;
+  height: fit-content;
+  padding: 20px;    
+position: absolute;
+top: 70px;
+left: 440px;
+
+}
+
+.box h2 {
+  background-color: rgb(237, 231, 175);
+}
+
+input[type="text"],
+input[type="date"] {
+  font-size: 15px;
+  width: 160px;
+  height: 25px;
+  margin-right: 10px;
+  margin-bottom: 5px;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid;
+    outline: none;
+}
+
+input[placeholder="last Name"],
+input[placeholder="first Name"],
+input[placeholder="middle Name"] {
+  width: 100px;
+  height: 15px;
+  margin-right: 5px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid;
+  outline: none;
+  opacity: 0.6;
+}
+
+button , a {
+  margin-right: 5px;
+    background: linear-gradient(90deg, #dcaf6b 0%, #f88666 100%);
+    color: #060404;
+    padding: 10px;
+    border: none;
+    text-decoration: none;
+    border-radius: 10px;
+    cursor: pointer;
+    
+}
+
+</style>
+</head>
+<body>
+  <div class="box">
+    <h2>REGISTRATION FORM</h2>
+    <form>
+  <label>Full Name</label><br>
+     <input type="text" placeholder="Last Name">
+<input type="text" placeholder="First Name">
+<input type="text" placeholder="Middle Name">
+<br>
+<hr>
+      <label>Address</label><br>
+      <input type="text"><br>
+<hr>
+      <label>Date of Birth</label><br>
+      <input type="date"><br>
+<hr>
+      <label>Gender</label><br><br>
+      Male
+      <input type="radio" name="gender"> Female <input type="radio" name="gender"><br><br>
+      <label>Level</label><br>
+      <input type="text"><br><br>
+
+      <label for="Username">Username</label>
+      <br>
+  <input type="text" id="Username">
+  <br>
+<label> Password</label> <br>
+
+  <input type="text" id="Username">
+  <br>
+  <br>
+      <label>Upload Photo</label>
+      <br>
+      <br>
+      <input type="file">
+      <br>
+<br>
+      <button type="submit">Sign up</button>
+    <button type="reset">Clear</button>
+  <button> <a href="index.html">Login</a> </button>
+    </form>
+  </div>
+  <script>
+
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.querySelector('form');
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        // There are two inputs with id="Username", so get both
+        const inputs = document.querySelectorAll('#Username');
+        const username = inputs[0]?.value || '';
+        const password = inputs[1]?.value || '';
+        if (!username || !password) {
+            alert('Please enter both username and password.');
+            return;
+        }
+        // Save to localStorage
+        localStorage.setItem('reg_username', username);
+        localStorage.setItem('reg_password', password);
+        alert('Registration successful! You can now login.');
+        window.location.href = "index.html";
+    });
+    form.addEventListener('reset', function() {
+        alert('Form cleared!');
+    });
+});
+</script>
+</body>
+</html>
